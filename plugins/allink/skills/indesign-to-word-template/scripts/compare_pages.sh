@@ -8,7 +8,7 @@ soffice=${SOFFICE:-$(command -v soffice || echo /Applications/LibreOffice.app/Co
 pdf="${docx%.docx}.pdf"; pdfinfo "$ref" | grep Pages; pdfinfo "$pdf" | grep Pages
 rm -f "${pre}"a-*.jpg "${pre}"b-*.jpg
 pdftoppm -jpeg -r 80 "$ref" "${pre}a"; pdftoppm -jpeg -r 80 "$pdf" "${pre}b"
-python3 - "$pre" "$@" <<'PY'
+uv run -q --no-project --with pillow python - "$pre" "$@" <<'PY'
 import sys, glob
 from PIL import Image
 pre = sys.argv[1]

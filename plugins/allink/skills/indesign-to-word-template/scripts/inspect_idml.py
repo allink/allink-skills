@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Summarise an unzipped IDML: geometry, styles, local overrides, OpenType flags,
 stroked frames (boxes) and text frames that sit off the page.
-Usage: python3 inspect_idml.py <unzipped-idml-dir>"""
+Usage: uv run --no-project python inspect_idml.py <unzipped-idml-dir>"""
 import re, sys, glob, collections, os
 
 d = sys.argv[1]

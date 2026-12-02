@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check fonts for problems that show up in Word.
-Usage: python3 font_qa.py font1.otf [font2.otf ...] [--compare-kerning other.otf]
-Requires: fontTools (and uharfbuzz for kerning checks: pip install uharfbuzz --break-system-packages)."""
+Usage: uv run --no-project --with fonttools --with uharfbuzz python font_qa.py font1.otf [font2.otf ...] [--compare-kerning other.otf]
+Requires: fontTools (and uharfbuzz for kerning checks)."""
 import sys
 from fontTools.ttLib import TTFont
 from fontTools.pens.boundsPen import BoundsPen
@@ -77,4 +77,4 @@ for path in args:
                     print(f"  !! kerning values identical in raw units to the reference ({rupm} UPM) → not scaled; "
                           f"about {f:.2f}× too {'strong' if f > 1 else 'weak'}. Fix: multiply all kerning by {upm}/{rupm}.")
     except ImportError:
-        print("  (install uharfbuzz for kerning checks)")
+        print("  (run with --with uharfbuzz for kerning checks)")

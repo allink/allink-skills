@@ -37,17 +37,23 @@ claude plugin update allink@allink-skills
 
 ### 3. Install the tools the skills use
 
+If you don't have Homebrew yet, install it first (it asks for your Mac password):
+
 ```bash
-brew install poppler cairo
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+At the end it prints two or three lines starting with `echo` or `eval`: run them, so the `brew` command works in new terminal windows. Then:
+
+```bash
+brew install poppler uv
 ```
 
 ```bash
 brew install --cask libreoffice google-chrome
 ```
 
-```bash
-pip3 install pypdf fonttools pillow cairosvg uharfbuzz
-```
+Leave out an app you already have. There is no `pip install`: the skills run their Python scripts through `uv`, which fetches the packages it needs the first time.
 
 `indesign-to-word-template` also relies on Anthropic's `docx` skill. It is usually already there as `anthropic-skills:docx`. If `/skills` doesn't list it:
 

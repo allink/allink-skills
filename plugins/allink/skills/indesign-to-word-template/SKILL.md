@@ -23,9 +23,19 @@ installed fonts and many Word features, so they are not a valid test. Say this e
 real check is needed, build a small test `.docx` for them to open in desktop Word (see "Testing").
 
 Tools needed: LibreOffice (`soffice`; on macOS `scripts/compare_pages.sh` also finds it in
-`/Applications`, or set `SOFFICE`), poppler (`pdftoppm`, `pdfinfo`) and Python with `fontTools`,
-`Pillow`, `cairosvg` (optional: `uharfbuzz`). Check them before starting and pick one Python
-interpreter by absolute path.
+`/Applications`, or set `SOFFICE`), poppler (`pdftoppm`, `pdfinfo`) and `uv`. Check them before
+starting; if one is missing, install it with Homebrew (`brew install poppler uv`,
+`brew install --cask libreoffice`) or ask the user to.
+
+Run every Python script through `uv`, which fetches the packages on first use, so nothing is
+installed into a Python environment:
+
+```bash
+uv run --no-project --with fonttools --with freetype-py --with pillow --with uharfbuzz python scripts/<script>.py ...
+```
+
+The builders need only the standard library (`uv run --no-project python builder.py out.dotx`).
+The docx skill's validator needs `--with defusedxml --with lxml`.
 
 ## Workflow
 

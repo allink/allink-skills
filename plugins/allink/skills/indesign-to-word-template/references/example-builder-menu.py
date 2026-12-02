@@ -3,7 +3,7 @@
 # Shows: several footer variants per page group, boxed items via paragraph borders,
 # two rows of 2-column sections on one page, small price note near the page edge,
 # Title/Subtitle built-in styles, per-section top margins.
-# Usage: python3 example-builder-menu.py out.dotx [assets-dir]
+# Usage: uv run --no-project python example-builder-menu.py out.dotx [assets-dir]
 
 import os, shutil, tempfile, zipfile, sys
 from xml.sax.saxutils import escape

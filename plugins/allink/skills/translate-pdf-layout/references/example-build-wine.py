@@ -1,6 +1,6 @@
 """Complete builder: the English version of a wine card that was exported from Word.
 
-Usage: python build.py [font dir]
+Usage: uv run --no-project --with fonttools python build.py [font dir]
 
 This is a real build script with its wine list replaced by fictional content. Its numbers (grid,
 tracking, positions of frames and icons) belong to the one document it was written for.

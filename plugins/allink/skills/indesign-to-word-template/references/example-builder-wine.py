@@ -3,7 +3,7 @@
 # Shows: sections + column breaks, inline SVG symbols with PNG fallback, AutoText glossary,
 # first-page footer with legend (paragraph borders + tab stops), floating logo, exact line spacing,
 # Bold heading style without kerning.
-# Usage: python3 example-builder-wine.py out.dotx [assets-dir]   (use .docx extension for LibreOffice test renders)
+# Usage: uv run --no-project python example-builder-wine.py out.dotx [assets-dir]   (use .docx extension for LibreOffice test renders)
 
 import os, shutil, tempfile, zipfile, sys, re
 from xml.sax.saxutils import escape

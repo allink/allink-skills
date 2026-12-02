@@ -27,12 +27,15 @@ applies the font's kerning and OpenType features, which is what makes the type l
   original used, so new wording cannot be set from them. If the user says the fonts are installed,
   look in `~/Library/Fonts`, `/Library/Fonts`, `~/.fonts`; if you find several copies, compare them
   (`md5`, name table version) and use the one the user pointed to. If you cannot find them, ask.
-- Python with `pypdf`, `fontTools`, `Pillow`; poppler (`pdftotext`, `pdftoppm`, `pdfinfo`,
-  `pdffonts`, `pdfimages`); Chrome or Chromium. Check the imports before starting: with pyenv or
-  virtualenvs the interpreter that has the packages may depend on the directory you run from, so pick
-  one interpreter by absolute path and keep using it. If there is no Chrome, try
-  `pip install playwright && playwright install chromium` and point the `CHROME` environment variable
-  at that binary; if that is not possible, tell the user this needs a machine with Chrome.
+- `uv`, poppler (`pdftotext`, `pdftoppm`, `pdfinfo`, `pdffonts`, `pdfimages`) and Chrome or
+  Chromium. Check them before starting; if one is missing, install it with Homebrew
+  (`brew install uv poppler`, `brew install --cask google-chrome`) or ask the user to. If Chrome
+  cannot be installed, run `uvx playwright install chromium` and point the `CHROME` environment
+  variable at that binary; if that is not possible either, tell the user this needs a machine with
+  Chrome.
+- Run every Python script, the build script included, through `uv`, which fetches the packages on
+  first use, so nothing is installed into a Python environment:
+  `uv run --no-project --with pypdf --with fonttools --with pillow python <script> ...`
 
 The target language is usually obvious from the request or the project (a site's second language).
 Ask only when it is not.
@@ -42,7 +45,7 @@ Ask only when it is not.
 ### 1. Inspect
 
 ```bash
-python scripts/inspect_pdf.py original.pdf work/ --font Regular.ttf --font Bold.ttf
+uv run --no-project --with pypdf --with fonttools --with pillow python scripts/inspect_pdf.py original.pdf work/ --font Regular.ttf --font Bold.ttf
 ```
 
 Then **look at every page image** in `work/pages/`. The numbers tell you where things are; only the
@@ -166,7 +169,7 @@ price='29 / 34')` returns the room left in points, negative when it does not fit
 ### 4. Verify
 
 ```bash
-python scripts/compare_pdf.py original.pdf rebuilt.pdf --out work/compare
+uv run --no-project --with pypdf --with fonttools --with pillow python scripts/compare_pdf.py original.pdf rebuilt.pdf --out work/compare
 ```
 
 Text that did not change (names, numbers, prices) must sit where it sat before, so it is the
@@ -197,7 +200,7 @@ Read it when the comparison shows something you cannot explain.
 Send the PDF and say, briefly and concretely:
 
 - where the PDF and its build script are, where the script reads the fonts from, and that text
-  changes are one-line edits there;
+  changes are one-line edits there, rebuilt with `uv run --no-project --with fonttools python build.py`;
 - how close it is (the largest offset of unchanged text) and anything that deliberately differs
   from the original, with the reason;
 - the translation choices a reader might question: what stayed in the original language, what got a
@@ -222,7 +225,7 @@ other line exactly as it is. Do not retranslate, and do not rebuild from scratch
 1. **Diff the originals**, the committed one against the new one:
 
    ```bash
-   python scripts/diff_sources.py translations/<job>/source-de.pdf new.pdf
+   uv run --no-project --with pypdf --with fonttools --with pillow python scripts/diff_sources.py translations/<job>/source-de.pdf new.pdf
    ```
 
    It lists what was removed, added and moved, per page. Trust it over a text-diff screenshot from
