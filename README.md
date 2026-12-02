@@ -11,23 +11,7 @@ You don't call them by name: describe the task ("make this InDesign menu editabl
 
 ## Install
 
-### 1. Give git access to this repo (one time)
-
-The repo is private. Claude Code uses your Mac's git credentials and never asks for a password, so they have to work without a prompt:
-
-```bash
-brew install gh
-```
-
-```bash
-gh auth login
-```
-
-```bash
-gh auth setup-git
-```
-
-### 2. Add the marketplace and install the plugin
+### 1. Add the marketplace and install the plugin
 
 In a terminal:
 
@@ -41,7 +25,7 @@ claude plugin install allink@allink-skills
 
 The plugin is installed for your user, so it is available in every project, in the terminal and in the desktop app's Code tab.
 
-### 3. Turn on auto-update (one time)
+### 2. Turn on auto-update (one time)
 
 Auto-update is off by default for marketplaces that aren't Anthropic's. In Claude Code, run `/plugin`, open the **Marketplaces** tab, select `allink-skills` and enable auto-update.
 
@@ -51,7 +35,7 @@ From then on, new and changed skills arrive on their own: Claude Code checks in 
 claude plugin update allink@allink-skills
 ```
 
-### 4. Install the tools the skills use
+### 3. Install the tools the skills use
 
 ```bash
 brew install poppler cairo
@@ -75,7 +59,7 @@ claude plugin marketplace add anthropics/skills
 claude plugin install document-skills@anthropic-agent-skills
 ```
 
-### 5. Check it works
+### 4. Check it works
 
 Start a new Claude Code session and run `/skills`: both `allink:` skills should be listed.
 
