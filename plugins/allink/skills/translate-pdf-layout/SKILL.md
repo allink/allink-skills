@@ -28,11 +28,8 @@ applies the font's kerning and OpenType features, which is what makes the type l
   look in `~/Library/Fonts`, `/Library/Fonts`, `~/.fonts`; if you find several copies, compare them
   (`md5`, name table version) and use the one the user pointed to. If you cannot find them, ask.
 - `uv`, poppler (`pdftotext`, `pdftoppm`, `pdfinfo`, `pdffonts`, `pdfimages`) and Chrome or
-  Chromium. Check them before starting; if one is missing, install it with Homebrew
-  (`brew install uv poppler`, `brew install --cask google-chrome`) or ask the user to. If Chrome
-  cannot be installed, run `uvx playwright install chromium` and point the `CHROME` environment
-  variable at that binary; if that is not possible either, tell the user this needs a machine with
-  Chrome.
+  Chromium. Check them before starting; if one is missing, follow the `allink:setup` skill to
+  install it. If no Chrome can be installed at all, tell the user this needs a machine with Chrome.
 - Run every Python script, the build script included, through `uv`, which fetches the packages on
   first use, so nothing is installed into a Python environment:
   `uv run --no-project --with pypdf --with fonttools --with pillow python <script> ...`
